@@ -10,7 +10,11 @@ const CustomTable = hoctable.hoc.Table(CustomRow);
 
 The result is a table that will use the `CustomRow` component as it's contents when rendering out it's `tbody` contents.
 
-Providing these "composable" components is only half the battle; the other is allowing the user to define how they behave. For this, the library relies on "delegate" interfaces provided to instances of the composed components. These delegates define how the component behaves: what data to render rows with, what options to display in a menu, etc...
+Providing these "composable" components is only half the battle; the other is allowing the user to define how they behave. For this, the library relies on "delegate" interfaces provided to instances of the composed components. These delegates define how the component behaves - things like what data to render rows with or what options to display in a menu. By abstracting all of this behavior away from the component itself, developers can write meaningful tests without needing to interact with the DOM at all.
+
+#### Async Rendering
+
+Possibly the most significant benefit provided by this library is the asynchronous nature through which it loads in data from it's delegate interfaces to render.
 
 ## Contents
 
