@@ -1,12 +1,16 @@
 ## Overview
 
-Hoctable is a library of high order components built with react. The goal of the library is to provide developers with a set of re-usable components for foundational UX elements they will likely need. Examples include:
+Hoctable is a library of high order components built with react. The goal of the library is to provide developers with a set of re-usable components for foundational UX elements they will likely need; things like tables and menus. These components are responsible for doing the "grunt-work" of their station: opening popups in the correct location when clicked, adding column headers with events to control sorting, etc...
 
-* Tables
-* Dropdown Menus
-* Search Inputs
+In many cases, to make these components as generic as possible, they must allow the developer to "customize" their contents. To do so, the library relies on a concept called "[high order programming](https://en.wikipedia.org/wiki/Higher-order_programming)". This means that the majority of the component modules define functions accepting components that return a component smart about the use of the component parameters. For example, the library's `Table` component accepts a `Row` component:
 
-In many cases, to make these components as generic as possible, they must allow the developer to "customize" their contents. To do so, the library relies on a concept called "[high order programming](https://en.wikipedia.org/wiki/Higher-order_programming)". 
+```javascript
+const CustomTable = hoctable.hoc.Table(CustomRow);
+```
+
+The result is a table that will use the `CustomRow` component as it's contents when rendering out it's `tbody` contents.
+
+Providing these "composable" components is only half the battle; the other is allowing the user to define how they behave. For this, the library relies on "delegate" interfaces provided to instances of the composed components. These delegates define how the component behaves: what data to render rows with, what options to display in a menu, etc...
 
 ## Contents
 
